@@ -155,6 +155,14 @@ additional links. Navigation links and references on depth-1 pages are not crawl
 Azure announcements are acquired through their exact Azure Updates API item, not
 a generic updates listing.
 
+When stage history is missing for an existing catalog, distinguish preserved
+baseline records from newly acquired and synthesized records. A complete feed
+comparison verifies membership and source metadata, not the freshness of existing
+answers or their reference pages. Do not invent stage summaries or processing
+revisions for preserved records. The Python API supports selected-ID download,
+enrichment and merge while retaining other records; selected merges do not
+reconcile global feed absence. Report the actual processing coverage explicitly.
+
 Initialize the five stage files without changing `retirements.json`:
 
 ```powershell
@@ -426,6 +434,8 @@ Concurrent edits are preserved and must be reconciled, not overwritten.
 
 ```text
 retirements
+  AGENTS.md                 Agent instructions and publication/merge safeguards
+  MEMORY.md                 Verified repository lessons, updated before every push
   .github\workflows\pages.yml   Site validation and rebuild on push, PR, or manual dispatch
   .github\prompts\              Enrichment and site-build instructions; not schedules
   site\                     Website source, separate from shared data and tooling
@@ -463,6 +473,23 @@ metadata. Rebuild when rendering or catalog changes require new output, and incl
 that output when publishing the change. Documentation-only edits do not need a
 website rebuild. Keep credentials, virtual environments and temporary processing
 files out of Git; retain adopted stage data and existing evidence deliberately.
+
+## Contributor and agent workflow
+
+Read [AGENTS.md](AGENTS.md), [MEMORY.md](MEMORY.md), and the relevant
+[enrichment](.github/prompts/retirement-enrichment.prompt.md) or
+[site-build](.github/prompts/site-build.prompt.md) prompt before working.
+Before **every push**, update the separate repository memory file, relevant task
+prompts and this README with current, verified lessons and instructions. Keep them
+compact and consistent; do not dump personal information, credentials, raw
+conversations or transient processing logs into repository memory.
+
+Pushes, PR creation and merging require user authorization. Before an explicitly
+authorized **auto-merge**, inspect current PR reviews, inline threads and top-level
+comments, address all actionable feedback, and ensure every feedback item is
+resolved. Resolve addressed review threads and settle disagreements before merging.
+Recheck feedback and required checks against the final PR head; passing checks
+alone does not permit merging while feedback remains outstanding.
 
 ## Publish on github.io
 

@@ -4,6 +4,13 @@ description: Acquire retirement links, summarize one-level references into five 
 
 # Retirement enrichment
 
+Read `AGENTS.md` and `MEMORY.md` first. Before every push, update repository memory,
+this prompt and any other relevant task prompt, and `README.md` with current,
+verified lessons and instructions. Publication requires user authorization.
+Before any explicitly authorized auto-merge, address and resolve all PR feedback,
+including inline threads and top-level comments; unresolved feedback blocks merge
+even when checks pass. Recheck feedback and required checks at the final PR head.
+
 Maintain `SenthuranSivananthan/retirements` through the three steps below. The opt-in JSON pipeline is `python -m scripts.enrichment`; it does not connect a model/MCP client. Updating this prompt alone does not authorize code changes, data deletion, downloads, a running-job change, publication or deployment.
 
 Initialize five JSON stages with `init`, acquire a complete Azure Updates membership snapshot with `discover`, fetch source pages with `download`, synthesize pages/references with `enrich`, and reconcile the canonical retirement view before generating website JSON with `merge`. `status` reports stage counts. `run` performs an incremental snapshot refresh by default: it finds added/changed feed entries, retries missing/failed downloads, reuses unchanged content and summaries, and marks feed-absent automatic records hidden during reconciliation. `run --full` (also `--full-update`) unconditionally refreshes every active, visible source and regenerates every visible summary. Hidden records are skipped by all enrichment modes, including full refresh and single-record reprocessing; they remain stored for historical review and are never deleted by enrichment. `reprocess --retirement-id <id>` refreshes one existing retirement without crawling the global discovery feed or reprocessing other records. `--data-dir` isolates work and `--output` selects the website-projection destination. `enrich`/`run`/`reprocess` require an actual `--summarizer-command` JSON-in/JSON-out adapter; there is no guessed-answer fallback. `--learn-mcp-command` supplies a real full-page MCP bridge when available. See README for the adapter contracts.
@@ -87,6 +94,14 @@ Write each synthesized question answer as readable Markdown: short paragraphs, `
 At merge, derive both plain answer fields and `questions.<key>.html` from that same Markdown. Render semantic `p`, `h3`, `ul`, `ol`, `li`, `strong`, `em`, `code`, `pre` and `br` only, with no attributes or active content. Escape raw source HTML as text and validate against the existing question-HTML allowlist. Normalize heading levels to `h3` to preserve the page hierarchy; keep code literal. Apply the same formatting to manual summary additions/overrides. Keep acquisition metadata outside the five answers.
 
 ### Lightweight retention and incremental refresh
+
+When adopting an existing catalog without stage history, distinguish preserved
+baseline records from freshly acquired and synthesized records. A complete feed
+comparison verifies membership and source metadata, not freshness of unchanged
+answers or their references. Report this boundary explicitly; never manufacture
+stage summaries or processing revisions to label preserved content as refreshed.
+The Python API supports selected-ID download, enrichment and merge; selected
+merges preserve other records but do not perform global absence reconciliation.
 
 Keep the five-question summaries and enough metadata to refresh and identify their inputs; **full downloaded bodies, frozen body archives and copies of every page are not required**. Stream or temporarily stage content for processing, then release/delete transient bodies once summaries and refresh metadata are durably saved.
 
