@@ -3,6 +3,7 @@ description: Maintain, build, and verify the Azure Retirement Catalog website.
 ---
 
 Change/rebuild the site here; use `retirement-enrichment.prompt.md` for catalog work.
+Read `AGENTS.md` and `MEMORY.md` before making changes.
 
 ## Architecture and sources of truth
 
@@ -51,4 +52,6 @@ For layout/type changes inspect home/detail/404, light/dark, desktop/mobile and 
 ## Scope and completion
 
 - No unrelated catalog edits, hand-edited output or schema/refresh/workflow-permission/publishing changes beyond the request. Shared-source rebuilds may update many pages.
+- Before every push, update `MEMORY.md`, the relevant task prompts and `README.md` with current, verified lessons and instructions.
+- Before an explicitly authorized auto-merge, address and resolve all PR feedback, including inline threads and top-level comments. Outstanding feedback blocks merging even when checks pass; recheck feedback and required checks at the final PR head.
 - Commit/push/PR/merge only when requested. Report changed files/behavior, actual validation and remaining limitations.

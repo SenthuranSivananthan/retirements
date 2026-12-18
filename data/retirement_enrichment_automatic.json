@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "kind": "retirement_enrichment_automatic",
+  "records": {
+    "568586": {
+      "summary": "Support for Java 8, 11 and 17 on Azure Functions ends on September 1, 2027. Apps continue running, but security updates and customer service for those versions end. Upgrade to Java 25 before the deadline, test compatible dependencies and verify the deployed configuration and function behavior.",
+      "questions": {
+        "what": "Azure Functions will end support for **Java 8, 11 and 17 on September 1, 2027**. Your hosted apps will continue to run, but Microsoft will no longer provide security updates or customer service for those Java versions.\n\nThe general Functions language-stack policy also excludes retired versions from new features and performance optimizations until upgraded. It currently lists no retirement-policy exceptions. This announcement is an end-of-support milestone, not an announced shutdown of your apps.",
+        "actions": "1. Identify function apps configured for Java 8, 11 or 17 and plan to upgrade them to **Java 25 before September 1, 2027**. Review binding extensions, extension bundles, package dependencies and local tooling for compatibility; test your code locally on the target version.\n2. Check that the app uses Functions runtime 4.x. If it does not, follow the applicable runtime-migration guidance rather than simply changing the runtime setting.\n3. Publish your updated code before changing the language-stack configuration. Prefer a staging slot where supported. Flex Consumption does not support slots, so first test in a non-production function app.\n4. In the Azure portal, select the app or staging slot, open Settings > Configuration > General settings, update Java Version and save. For Linux Consumption, use the documented Azure CLI upgrade path instead. Confirm the supported version values before changing configuration.\n5. After the restart, verify the Java version and Running status, test the functions, then swap the validated staging slot into production if using slots. Keep rollback configuration and code available.",
+        "impact": "Function apps using Java 8, 11 or 17 on Azure Functions are affected. Continuing on those versions after September 1, 2027 means running without their security updates and customer service; the announcement does not say your workloads stop.\n\nUnder the general language-stack policy, retired-version apps can also experience performance issues and Microsoft may, in some cases, restrict allocated instances, including scaling to one instance. This is a policy possibility, not a confirmed restriction for every Java app.\n\nThe upgrade itself restarts the app. Updating production directly can interrupt service for typically 30-60 seconds, terminate in-flight requests and reject new requests during restart. Dependency incompatibilities can prevent startup or cause errors. Staging slots reduce cutover risk where supported; Flex Consumption requires a different testing approach. The supplied sources do not quantify migration costs.",
+        "deadline": "**September 1, 2027:** support for Java 8, 11 and 17 on Azure Functions ends. Upgrade to Java 25 before this date to avoid the documented support and security-update gaps.\n\nApps continue to run after support ends. The linked general support policy and upgrade guide do not publish a conflicting Java-specific date or an extension.",
+        "progress": "Use the Azure portal's Settings > Configuration > General settings to check each app's Java Version, and confirm Overview reports Running after the upgrade. The upgrade guide also documents this Java configuration check:\n\n```\naz functionapp show --name \"<FUNCTION_APP_NAME>\" --resource-group \"<RESOURCE_GROUP_NAME>\" --query \"siteConfig.javaVersion\" --output tsv\n```\n\nFor Linux, the guide also documents inspecting `siteConfig.linuxFxVersion`. `FUNCTIONS_WORKER_RUNTIME` identifies the language stack, not its exact Java version. Configuration and Running-status checks alone do not prove compatibility: test your functions and review application logs after restart and cutover.\n\nFor team-owned planning, keep an app inventory, dependency-review results, before-and-after configuration, test evidence and production-cutover status in your own tracking system. This website does not inspect your resources or save migration progress."
+      },
+      "deadline": {
+        "date": "2027-09-01",
+        "month": null
+      },
+      "inputRevision": "f80bde45dcb43fcf3edf022e1b9027772af760ce38f508c064ee6d723baf8dc9",
+      "processorVersion": "json-five-questions-v3",
+      "summaryRevision": "be24dc2ceb943ae4594d42e1d42df6b8f98ee26c13ec4ccd41ba2ac426312e2e",
+      "processedAt": "2026-12-18T13:25:42.647965Z",
+      "inputUrls": [
+        "https://azure.microsoft.com/updates?id=568586",
+        "https://go.microsoft.com/fwlink/?LinkId=2373703",
+        "https://go.microsoft.com/fwlink/?linkid=2286247"
+      ],
+      "issues": [],
+      "error": null
+    },
+    "577474": {
+      "summary": "Selected Azure AI Content Safety preview capabilities retire on April 30, 2027: Analyze Multimodal, rapid custom categories, specified connected and disconnected containers, the Embedded Content Safety SDK, and groundedness detection in Azure AI Content Safety and Azure OpenAI. Identify affected dependencies and plan migration before that date; the supplied guidance does not establish a feature-equivalent replacement for each capability.",
+      "questions": {
+        "what": "The following **Azure AI Content Safety preview capabilities retire on April 30, 2027**:\n\n- Analyze Multimodal.\n- Custom categories (rapid), including text and image.\n- Connected containers for Text, Image and Prompt Shields.\n- Disconnected containers for Text and Image.\n- Embedded Content Safety SDK.\n- Groundedness detection in Azure AI Content Safety and Azure OpenAI.\n\nThis is not a retirement of the entire Content Safety service. The overview continues to describe standalone text and image analysis, Prompt Shields and other service capabilities; do not confuse the listed container retirement with retirement of every corresponding hosted API.",
+        "actions": "1. Review your applications for dependencies on the listed preview APIs, containers, Embedded Content Safety SDK and groundedness detection. The supplied sources do not provide a complete inventory query.\n2. Review alternatives and plan migration before April 30, 2027. The overview describes Foundry guardrails for models and agents hosted in Foundry, and standalone Content Safety Studio and APIs for workloads outside Foundry, spanning platforms or requiring moderation beyond model calls.\n3. Confirm that the chosen approach covers your specific scenario before replacing an affected capability. These access paths are not a documented one-to-one migration mapping, and the sources do not establish parity for container operation, embedded deployment, multimodal analysis or groundedness detection.\n4. Check deployment prerequisites, supported regions and pricing, then test moderation quality for your application. Direct Content Safety use requires an Azure subscription and a resource in a supported region. Contact Content Safety support through the referenced overview if the replacement path is unclear.",
+        "impact": "You are affected if your workload uses any of the listed preview capabilities. Other Content Safety features are not included in this announcement, but their continued availability does not prove they replace a retiring feature without application changes.\n\nThe supplied sources do not specify post-retirement request behavior, data retention or deletion, or regional exceptions. They also do not quantify migration costs. Foundry's documented free moderation allowance covers the first 1000 text characters, while standalone moderation follows Content Safety pricing; do not assume replacement cost or feature equivalence.",
+        "deadline": "**April 30, 2027:** the listed Azure AI Content Safety preview capabilities retire. Plan your migration before this date.\n\nAzure Updates and the linked Content Safety overview agree on the date. The overview's general 90-day API-version deprecation policy is separate and does not change this feature-specific deadline.",
+        "progress": "Content Safety Studio's **Monitor Online Activity** page reports moderation API usage, category and severity distributions, latency, errors and blocklist detection. Use this documented operational view where applicable, but it is not described as a retirement-completion tracker or a complete inventory of every affected container, SDK or groundedness dependency.\n\nThe sources do not supply a retirement-specific inventory query or completion-check procedure. For team-owned planning, record affected applications, feature dependencies, replacement-coverage decisions and migration-test evidence in your own system. Test moderation quality for your application's content and languages rather than assuming equivalent behavior. The referenced overview provides a Content Safety support contact for unresolved questions.\n\nThis website does not inspect your resources or save migration progress."
+      },
+      "deadline": {
+        "date": "2027-04-30",
+        "month": null
+      },
+      "inputRevision": "af87dec04399b5a3ae492e584ea9c224e8478f7c21b8c858dc62e805a995f794",
+      "processorVersion": "json-five-questions-v3",
+      "summaryRevision": "6f68e20ebc71c72a86073e9f74411d9c282badc53e452c9ff9a8e68ef99f5acf",
+      "processedAt": "2026-12-18T13:26:48.318836Z",
+      "inputUrls": [
+        "https://azure.microsoft.com/updates?id=577474",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview"
+      ],
+      "issues": [],
+      "error": null
+    },
+    "579952": {
+      "summary": "Support for the Azure Functions OpenAI extension ends on April 20, 2027. Migrate to direct OpenAI, Microsoft Foundry or Azure AI Search SDK calls. Existing .NET apps can continue using their extension packages; non-.NET apps need a preview bundle earlier than 4.60.0 to retain the extension. These interim options do not extend support or security updates.",
+      "questions": {
+        "what": "**Support for the Azure Functions OpenAI extension ends on April 20, 2027.** Microsoft will no longer provide security updates, patches or technical support for the extension after that date.\n\nThe extension implements triggers and bindings for text completion, assistant operations, embeddings, vector-database writes and semantic search. Preview extension bundle **4.60.0 and later no longer includes it**. This announcement concerns the extension, not retirement of Azure Functions or Azure OpenAI itself.",
+        "actions": "1. Review your function code and configuration for OpenAI extension triggers and bindings, including completion, assistant, embeddings and semantic-search scenarios. For .NET, inspect `Microsoft.Azure.Functions.Worker.Extensions.OpenAI` or `Microsoft.Azure.WebJobs.Extensions.OpenAI` and associated vector-store packages. For non-.NET apps, review preview extension-bundle configuration in `host.json`.\n2. Replace extension use with direct **OpenAI, Microsoft Foundry or Azure AI Search SDK calls**, depending on your scenario, before April 20, 2027. Follow the selected SDK's authentication and connection guidance rather than assuming extension-binding settings apply unchanged. The supplied sources do not provide a complete binding-to-SDK migration recipe or promise feature equivalence.\n3. If an existing non-.NET app needs to retain the extension temporarily, use the documented `host.json` bundle configuration below. Existing .NET apps can continue referencing the corresponding NuGet packages directly. Treat both as interim execution options, not alternatives to migration or extensions of support.\n\n```\n{\n  \"version\": \"2.0\",\n  \"extensionBundle\": {\n    \"id\": \"Microsoft.Azure.Functions.ExtensionBundle.Preview\",\n    \"version\": \"[4.*, 4.60.0)\"\n  }\n}\n```\n\nAs team-owned migration validation, test each replaced scenario and its selected SDK connection before production cutover; the sources do not supply a retirement-specific completion test.",
+        "impact": "Apps that depend on the Azure Functions OpenAI extension are affected. Existing .NET apps can continue running with extension NuGet packages. Non-.NET apps can continue using the extension only if configured with a preview extension bundle earlier than 4.60.0; later bundles omit it.\n\nAfter April 20, 2027, continued extension use is unsupported and receives no extension security updates, patches or technical support. Microsoft warns that unsupported extension, runtime or language versions can lead to issues and degraded performance. Continued execution is not continued support.\n\nThe supplied sources do not quantify migration costs, promise SDK feature parity or specify data-retention changes. Go is not currently supported by this extension.",
+        "deadline": "**April 20, 2027:** support for the Azure Functions OpenAI extension ends. Migrate to the appropriate direct SDK before this date.\n\nThe Azure Updates announcement and linked extension documentation agree. Pinning a preview bundle earlier than 4.60.0 or continuing to reference .NET extension packages does **not** extend support beyond this deadline. The supplied guidance does not give a separate dated rollout milestone for the bundle removal.",
+        "progress": "Use the documented configuration points to review dependencies: OpenAI extension triggers and bindings, .NET extension NuGet package references and the preview extension-bundle range in `host.json`. A preview bundle below 4.60.0 can retain the extension for an existing non-.NET app, but it does not demonstrate migration or extend support.\n\nTracking guidance is not available for this retirement. The sources identify dependency configuration but provide no automated inventory or retirement-completion checker. For team-owned planning, record each affected app and binding, its replacement SDK, connection/authentication changes, scenario-test evidence and production-cutover status in your own system. Confirm that the app no longer relies on the extension as a local completion criterion, not a Microsoft-provided certification.\n\nThis website does not inspect your resources or save migration progress."
+      },
+      "deadline": {
+        "date": "2027-04-20",
+        "month": null
+      },
+      "inputRevision": "d4143983ea01bfd11740503ec00fce4a4f2915b7dd290908c7da6a0fd01b55d9",
+      "processorVersion": "json-five-questions-v3",
+      "summaryRevision": "ff2b66c5e4f436e1d6ee098957e500ce8f7b31bb353f99338c8d9e6621afc79b",
+      "processedAt": "2026-12-18T13:28:07.468459Z",
+      "inputUrls": [
+        "https://azure.microsoft.com/updates?id=579952",
+        "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai",
+        "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai?tabs=isolated-process%2Cai-connection-name&pivots=programming-language-java"
+      ],
+      "issues": [],
+      "error": null
+    }
+  },
+  "pages": {
+    "https://azure.microsoft.com/updates?id=568586": {
+      "url": "https://azure.microsoft.com/updates?id=568586",
+      "fetchUrl": "https://www.microsoft.com/releasecommunications/api/v2/azure/568586",
+      "resolvedUrl": "https://www.microsoft.com/releasecommunications/api/v2/azure/568586",
+      "method": "http",
+      "representation": "text",
+      "httpSha256": "d3b3b14f3249d0c535946a688ef67fb6cf7211d363ed7a6f5e563394bee201ab",
+      "contentSha256": "34b195589c116594c98c8dce38d0ae1291dfe5578e75d43ce81764e97c9b9995",
+      "etag": null,
+      "lastModified": null,
+      "title": "Retirement: Support for Java 8, 11 and 17 in Azure Functions ends on September 1, 2027",
+      "references": [
+        "https://go.microsoft.com/fwlink/?LinkId=2373703",
+        "https://go.microsoft.com/fwlink/?linkid=2286247"
+      ],
+      "checkedAt": "2026-12-18T13:23:43.253065Z",
+      "fetchedAt": "2026-12-18T13:23:43.253065Z",
+      "status": "ready",
+      "error": null,
+      "summary": {
+        "summary": "Support for Java 8, 11 and 17 in Azure Functions ends on September 1, 2027. Apps continue to run, but Microsoft will no longer provide security updates or customer service for those versions. Upgrade your function apps to Java 25 before that date.",
+        "questions": {
+          "what": "Azure Functions will end support for Java 8, 11 and 17. Your hosted apps will continue to run after support ends, but Microsoft will stop providing security updates and customer service for these Java versions.",
+          "actions": "Upgrade your Azure Functions apps from Java 8, 11 or 17 to Java 25 before September 1, 2027. The announcement links to upgrade guidance but does not itself describe the upgrade or validation procedure.",
+          "impact": "Apps using Java 8, 11 or 17 on Azure Functions are affected. They will continue running after support ends; the documented risk is loss of security updates and customer service, not an announced workload shutdown. The announcement does not quantify costs or identify regional exceptions.",
+          "deadline": "Support for Java 8, 11 and 17 on Azure Functions ends on September 1, 2027. Upgrade to Java 25 before that date.",
+          "progress": "Tracking guidance is not available for this retirement. For team-owned planning, record which function apps still use Java 8, 11 or 17 and their Java 25 upgrade status; the announcement does not provide an inventory or completion-check method. This website does not inspect your resources or save migration progress."
+        },
+        "deadline": {
+          "date": "2027-09-01",
+          "month": null
+        }
+      },
+      "summaryRevision": "c7e4b8c6ef6b53a7a72657154b09ce140ae7d8c47a8379ca81bc5f1d558155df",
+      "processedVersion": "json-five-questions-v3",
+      "processedAt": "2026-12-18T13:24:07.323438Z"
+    },
+    "https://go.microsoft.com/fwlink/?LinkId=2373703": {
+      "url": "https://go.microsoft.com/fwlink/?LinkId=2373703",
+      "fetchUrl": "https://go.microsoft.com/fwlink/?LinkId=2373703",
+      "resolvedUrl": "https://learn.microsoft.com/en-us/azure/azure-functions/update-language-versions?tabs=azure-portal%2Cwindows&pivots=programming-language-java",
+      "method": "http",
+      "representation": "text",
+      "httpSha256": "d98d401a3d4924d3eba1c17fc86329a2223c5261e3e04e85dd8c32d15fd2915b",
+      "contentSha256": "ac280d94a76ee5c2346d10a8e034a66c6037204ae41fbeff7c0412141ebebcb5",
+      "etag": "\"6ribnSiq4gIJgW5pL9u9p06BJ4s=\"",
+      "lastModified": "Mon, 09 Nov 2026 23:17:57 GMT",
+      "title": "Update Language Versions in Azure Functions | Microsoft Learn",
+      "references": [
+        "https://github.com/MicrosoftDocs/azure-docs/blob/main/articles/azure-functions/update-language-versions.md",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/language-support-policy",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-dotnet-class-library",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/migrate-dotnet-to-isolated-model",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-register",
+        "https://dotnet.microsoft.com/download/dotnet",
+        "https://www.nuget.org/packages/Azure.Functions.Sdk/",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker/",
+        "https://learn.microsoft.com/en-us/dotnet/standard/frameworks",
+        "https://learn.microsoft.com/en-us/dotnet/core/porting/upgrade-assistant-overview",
+        "https://portal.azure.com",
+        "https://learn.microsoft.com/en-us/cli/azure/functionapp/config/appsettings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/migrate-version-1-version-4",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/migrate-version-3-version-4",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-site-updates",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/migration/migrate-plan-consumption-to-flex",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-app-settings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/dedicated-plan",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/consumption-plan",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/update-language-versions?tabs=azure-cli",
+        "https://learn.microsoft.com/en-us/cli/azure/functionapp",
+        "https://learn.microsoft.com/en-us/cli/azure/functionapp/config",
+        "https://learn.microsoft.com/en-us/dotnet/core/compatibility/breaking-changes",
+        "https://www.oracle.com/java/technologies/javase-downloads.html",
+        "https://nodejs.org/en/about/previous-releases",
+        "https://docs.python.org/3/whatsnew/",
+        "https://learn.microsoft.com/en-us/powershell/scripting/whats-new/overview",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-java",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-node",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-python",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-powershell",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-go"
+      ],
+      "checkedAt": "2026-12-18T13:24:07.340074Z",
+      "fetchedAt": "2026-12-18T13:24:07.340074Z",
+      "status": "ready",
+      "error": null,
+      "summary": {
+        "summary": "Azure Functions language upgrades require compatible dependencies and tools, local testing, publication of updated code, a stack-configuration update and post-restart verification. Use a staging slot where supported; Flex Consumption requires non-production-app testing instead.",
+        "questions": {
+          "what": "Azure Functions supports specific language-stack versions. This general upgrade guide explains how to change an app's configured language version; it does not itself announce the Java 8, 11 and 17 retirement or a Java 25 deadline.",
+          "actions": "1. Review extension bundles, binding extensions, package dependencies and local tooling for compatibility with the target version. Test your code locally and use the latest Functions runtime, version 4.x; follow the linked migration procedure if a runtime upgrade is required.\n2. Publish your updated code before changing the app's stack configuration. Prefer a staging slot where supported. Flex Consumption does not support slots; first test in a non-production function app.\n3. For Java, select the app or slot in the Azure portal, open Settings > Configuration > General settings, update Java Version and save. For Linux Consumption, use Azure CLI rather than the portal. Use the documented runtime-list command to check supported version values before changing configuration.\n4. After the restart, verify the configured version, confirm the app is Running and test its functions. Swap the validated staging slot into production if using slots.",
+          "impact": "Changing a language version restarts the function app. Updating production directly can cause a brief outage, typically 30-60 seconds; in-flight requests terminate and new requests fail during the restart. Dependency or extension incompatibilities can prevent startup or cause function errors. Staging slots support testing and rollback but are not available on Flex Consumption.",
+          "deadline": "This upgrade guide does not state the Java 8, 11 and 17 retirement deadline. Use the applicable retirement announcement for that date; deadlines for other languages and worker models are separate milestones.",
+          "progress": "In the Azure portal, verify Java Version under Settings > Configuration > General settings and confirm Overview reports Running. The documented CLI check for Java is `az functionapp show --name \"<FUNCTION_APP_NAME>\" --resource-group \"<RESOURCE_GROUP_NAME>\" --query \"siteConfig.javaVersion\" --output tsv`; Linux configuration can also be inspected through `siteConfig.linuxFxVersion`. Test that your functions work after the restart. Version and Running-status checks alone do not prove application compatibility. Keep configuration, test and cutover evidence in your team's own migration plan; this website does not inspect resources or save progress."
+        },
+        "deadline": {
+          "date": null,
+          "month": null
+        }
+      },
+      "summaryRevision": "d971470664762ca0f70a5dd4d715dfc3f140fb8a4f9480167279c4d5a5a03b67",
+      "processedVersion": "json-five-questions-v3",
+      "processedAt": "2026-12-18T13:24:52.547496Z"
+    },
+    "https://go.microsoft.com/fwlink/?linkid=2286247": {
+      "url": "https://go.microsoft.com/fwlink/?linkid=2286247",
+      "fetchUrl": "https://go.microsoft.com/fwlink/?linkid=2286247",
+      "resolvedUrl": "https://learn.microsoft.com/en-us/azure/azure-functions/language-support-policy",
+      "method": "http",
+      "representation": "text",
+      "httpSha256": "10438d680b1e424c7fc488549c6956846532c17556d89cfaa3ae84af55deaeec",
+      "contentSha256": "7da3c5113a1db7f8beadfa7c8b0d0e93d28e47177e39254176d6b09a41920a52",
+      "etag": "\"sgjgUghc1nQt5pX3Rba35P7BsIg=\"",
+      "lastModified": "Fri, 16 Oct 2026 22:07:46 GMT",
+      "title": "Azure Functions language stack support policy | Microsoft Learn",
+      "references": [
+        "https://github.com/MicrosoftDocs/azure-docs/blob/main/articles/azure-functions/language-support-policy.md",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/update-language-versions",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages?pivots=programming-language-csharp",
+        "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-dotnet-class-library",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages?pivots=programming-language-typescript",
+        "https://github.com/nodejs/Release",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-node",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages?pivots=programming-language-javascript",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages?pivots=programming-language-java",
+        "https://learn.microsoft.com/en-us/azure/developer/java/fundamentals/java-support-on-azure",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages?pivots=programming-language-powershell",
+        "https://learn.microsoft.com/en-us/powershell/scripting/powershell-support-lifecycle",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-python",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages?pivots=programming-language-python",
+        "https://devguide.python.org/",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/set-runtime-version?tabs=azure-portal&pivots=platform-linux",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages?pivots=programming-language-go",
+        "https://go.dev/doc/devel/release",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/set-runtime-version?tabs=azure-portal",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/set-runtime-version?tabs=azure-cli",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/set-runtime-version?tabs=azure-powershell",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-how-to-use-azure-function-app-settings"
+      ],
+      "checkedAt": "2026-12-18T13:24:07.340074Z",
+      "fetchedAt": "2026-12-18T13:24:07.340074Z",
+      "status": "ready",
+      "error": null,
+      "summary": {
+        "summary": "The Azure Functions language-stack policy permits retired-language apps to continue running but removes support benefits and can restrict scaling. Upgrade to a supported language version to restore support coverage.",
+        "questions": {
+          "what": "Azure Functions phases out support as language stacks reach end of life. Apps on retired versions can still be created, deployed and run, but do not receive new features, security patches or performance optimizations until upgraded. The policy currently lists no exceptions.",
+          "actions": "Prepare upgrades when Microsoft sends retirement notification emails. Upgrade affected apps to a supported language version using the linked language-stack upgrade guidance. An unsupported app must be upgraded before Microsoft provides support.",
+          "impact": "Continued execution is not continued support. Apps on retired language versions may experience performance issues; Microsoft may, in some cases, restrict allocated instances, including limiting scaling to one instance. This is a general policy possibility, not a statement that every Java app will be restricted.",
+          "deadline": "The general policy ties support to the earlier of community language end of support or underlying operating-system end of support. It does not give a specific Java 8, 11 or 17 retirement date; use the record-specific announcement.",
+          "progress": "The policy documents portal, Azure CLI and Azure PowerShell checks for runtime information. `FUNCTIONS_WORKER_RUNTIME` identifies the language stack, not its exact Java version. Use the linked upgrade guidance for version checks and keep app inventory, verification and upgrade evidence in your team's own plan. This website does not inspect apps or save checklist progress."
+        },
+        "deadline": {
+          "date": null,
+          "month": null
+        }
+      },
+      "summaryRevision": "2e73afa3714d7fcea3f8a91a45bde5851aa2c19af51043be890fac2aea060047",
+      "processedVersion": "json-five-questions-v3",
+      "processedAt": "2026-12-18T13:25:08.615114Z"
+    },
+    "https://azure.microsoft.com/updates?id=577474": {
+      "url": "https://azure.microsoft.com/updates?id=577474",
+      "fetchUrl": "https://www.microsoft.com/releasecommunications/api/v2/azure/577474",
+      "resolvedUrl": "https://www.microsoft.com/releasecommunications/api/v2/azure/577474",
+      "method": "http",
+      "representation": "text",
+      "httpSha256": "20757a7d114b87a713d2d7b4343f16a0f52381e4624dc0495ef1d8036c469da6",
+      "contentSha256": "b4e2878332574f41dd9d241e9bd2d6e96f30d1460064ecd92e41bd4d6fe9cd35",
+      "etag": null,
+      "lastModified": null,
+      "title": "Retirement: Azure AI Content Safety selected features will be retired on April 30, 2027",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview"
+      ],
+      "checkedAt": "2026-12-18T13:23:43.254720Z",
+      "fetchedAt": "2026-12-18T13:23:43.254720Z",
+      "status": "ready",
+      "error": null,
+      "summary": {
+        "summary": "Selected Azure AI Content Safety preview capabilities retire on April 30, 2027: Analyze Multimodal, rapid custom categories, specified connected and disconnected containers, the Embedded Content Safety SDK, and groundedness detection in Azure AI Content Safety and Azure OpenAI.",
+        "questions": {
+          "what": "The retirement covers these preview capabilities:\n\n- Analyze Multimodal.\n- Custom categories (rapid), including text and image.\n- Connected containers for Text, Image and Prompt Shields.\n- Disconnected containers for Text and Image.\n- Embedded Content Safety SDK.\n- Groundedness detection in Azure AI Content Safety and Azure OpenAI.\n\nThe announcement does not retire the entire Azure AI Content Safety service.",
+          "actions": "If you use a listed capability, review the recommended alternatives and plan your migration before April 30, 2027. The announcement itself does not name replacement capabilities or provide a step-by-step migration procedure.",
+          "impact": "Workloads using the listed preview features are affected. The announcement does not explain post-retirement request behavior, data retention, costs or regional exceptions. Do not assume it applies to every Azure AI Content Safety API or that a replacement is feature-equivalent.",
+          "deadline": "The listed Azure AI Content Safety preview capabilities retire on April 30, 2027. Plan migration before that date.",
+          "progress": "Tracking guidance is not available for this retirement. For team-owned planning, record which applications depend on each listed feature and their migration status. The announcement supplies no inventory query or completion-check procedure; this website does not inspect resources or save progress."
+        },
+        "deadline": {
+          "date": "2027-04-30",
+          "month": null
+        }
+      },
+      "summaryRevision": "ed708a606b7629ab780209b52819077884b1bb61aaa9ee83300f42d75f66135b",
+      "processedVersion": "json-five-questions-v3",
+      "processedAt": "2026-12-18T13:26:04.780588Z"
+    },
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview": {
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+      "fetchUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+      "resolvedUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+      "method": "http",
+      "representation": "text",
+      "httpSha256": "fd5011031153a69bab3316d3e080206e25143e6e665afddad07261c217b92777",
+      "contentSha256": "84d8f588f8bef9a95e8bc15441a8a0154470b8be592cfa8db5a6a35650ff2859",
+      "etag": "\"9IR+cGWfdTzVTgzNXj0AjLlQlgs=\"",
+      "lastModified": "Mon, 14 Dec 2026 23:06:53 GMT",
+      "title": "What is Azure AI Content Safety? - Azure AI services | Microsoft Learn",
+      "references": [
+        "https://github.com/MicrosoftDocs/azure-ai-docs/blob/main/articles/ai-services/content-safety/overview.md",
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+        "https://azure.microsoft.com/pricing/details/content-safety/",
+        "https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-text",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/use-blocklist",
+        "https://learn.microsoft.com/en-us/rest/api/contentsafety/text-operations/detect-text-jailbreak",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-jailbreak",
+        "https://learn.microsoft.com/en-us/rest/api/contentsafety/text-groundedness-detection-operations/detect-groundedness-options",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/groundedness",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-groundedness",
+        "https://learn.microsoft.com/en-us/rest/api/contentsafety/text-operations/detect-text-protected-material",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/protected-material",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-protected-material",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/task-adherence",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-task-adherence",
+        "https://learn.microsoft.com/en-us/rest/api/contentsafety/text-operations/analyze-text",
+        "https://learn.microsoft.com/en-us/rest/api/contentsafety/image-operations/analyze-image",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/custom-categories",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-custom-categories",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/custom-categories-rapid",
+        "https://contentsafety.cognitive.azure.com",
+        "https://contentsafety.cognitive.azure.com/text",
+        "https://contentsafety.cognitive.azure.com/image",
+        "https://contentsafety.cognitive.azure.com/monitor",
+        "https://learn.microsoft.com/en-us/azure/ai-services/authentication?tabs=powershell",
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/quickstart-assign-role-user-portal",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/encrypt-data-at-rest",
+        "https://aka.ms/content-safety-pricing",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-multimodal",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/containers/container-overview",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/embedded-content-safety",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/whats-new",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/region-availability",
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/how-to-provenance-detection"
+      ],
+      "checkedAt": "2026-12-18T13:26:04.792116Z",
+      "fetchedAt": "2026-12-18T13:26:04.792116Z",
+      "status": "ready",
+      "error": null,
+      "summary": {
+        "summary": "The Azure AI Content Safety overview confirms retirement of selected public-preview features on April 30, 2027. It describes Foundry guardrails and standalone Content Safety APIs and Studio as deployment choices, but provides no feature-by-feature retirement migration mapping.",
+        "questions": {
+          "what": "The overview confirms retirement on April 30, 2027 for Analyze Multimodal, rapid custom categories for text and image, connected and disconnected Content Safety containers, the Embedded Content Safety SDK, and groundedness detection in Azure AI Content Safety and Azure OpenAI. It does not announce retirement of all Content Safety capabilities.",
+          "actions": "Evaluate the documented access paths for your architecture: Foundry guardrails for models and agents hosted in Foundry, or standalone Content Safety Studio and APIs for workloads outside Foundry, spanning platforms or requiring moderation beyond model calls. Direct use requires an Azure subscription and a Content Safety resource in a supported region. These are service-access choices, not a documented one-to-one replacement for each retiring feature; confirm replacement coverage before migrating.",
+          "impact": "The overview still lists text and image analysis, Prompt Shields, protected-material detection and other capabilities outside the explicit retirement list. Their presence does not establish feature parity with retiring containers, multimodal analysis or groundedness detection. The page does not specify post-retirement responses or data retention for affected features. The documented Foundry free allowance covers the first 1000 text characters; standalone moderation follows Content Safety pricing, so do not assume cost equivalence.",
+          "deadline": "The listed public-preview capabilities retire on April 30, 2027. The page's separate general 90-day API-version deprecation policy does not replace this feature-specific retirement date.",
+          "progress": "Content Safety Studio's Monitor Online Activity page reports moderation API usage, category and severity distributions, latency, errors and blocklist detection. It is not documented as a retirement-completion tracker or as a complete inventory of every affected container, SDK or groundedness dependency. The overview recommends testing service quality for your own application and provides a support contact for help. Keep dependency inventory, replacement-coverage decisions and migration evidence in your team's own plan; this website does not inspect resources or save progress."
+        },
+        "deadline": {
+          "date": "2027-04-30",
+          "month": null
+        }
+      },
+      "summaryRevision": "da4c4fd06304400e6afc2b4698b23c32081f1b9d81a3159218a2d7d1b20d4a5a",
+      "processedVersion": "json-five-questions-v3",
+      "processedAt": "2026-12-18T13:26:26.298908Z"
+    },
+    "https://azure.microsoft.com/updates?id=579952": {
+      "url": "https://azure.microsoft.com/updates?id=579952",
+      "fetchUrl": "https://www.microsoft.com/releasecommunications/api/v2/azure/579952",
+      "resolvedUrl": "https://www.microsoft.com/releasecommunications/api/v2/azure/579952",
+      "method": "http",
+      "representation": "text",
+      "httpSha256": "acb97e34aa35c7af3deda6dde6f59ebd455bbfaf22c871f5f2eeead4d93ad7e8",
+      "contentSha256": "2ee8d61f944e298165ea513dfdfd510d58925a85beab4434cc62d6ab43bed91d",
+      "etag": null,
+      "lastModified": null,
+      "title": "Retirement: Support for Azure Functions OpenAI Extension ends on April 20, 2027",
+      "references": [
+        "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai",
+        "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai?tabs=isolated-process%2Cai-connection-name&pivots=programming-language-java"
+      ],
+      "checkedAt": "2026-12-18T13:23:43.255735Z",
+      "fetchedAt": "2026-12-18T13:23:43.255735Z",
+      "status": "ready",
+      "error": null,
+      "summary": {
+        "summary": "Support for the Azure Functions OpenAI extension ends on April 20, 2027. Migrate to direct OpenAI, Microsoft Foundry or Azure AI Search SDK use. Existing .NET apps can continue running; non-.NET apps require a preview extension bundle earlier than 4.60.0 to continue using the extension. Continued execution does not extend support.",
+        "questions": {
+          "what": "Microsoft will end support for the Azure Functions OpenAI extension. After April 20, 2027, Microsoft will no longer provide security updates, patches or technical support for the extension.",
+          "actions": "Migrate to the OpenAI, Microsoft Foundry or Azure AI Search SDKs directly, depending on your scenario, before April 20, 2027. Until migration, non-.NET apps must use a preview extension bundle earlier than 4.60.0 if they need to continue using the extension. The announcement does not provide a complete code-migration procedure.",
+          "impact": "Apps depending on the Azure Functions OpenAI extension are affected. Existing .NET apps can continue running; non-.NET apps can continue if configured with a preview extension bundle earlier than 4.60.0. After the deadline, use remains unsupported and can expose apps to issues, degraded performance and missing security fixes. This is not an announcement that Azure Functions or Azure OpenAI itself is shutting down.",
+          "deadline": "Support ends on April 20, 2027. Complete direct-SDK migration before that date. Continued execution with existing packages or older bundles does not extend support.",
+          "progress": "Tracking guidance is not available for this retirement. For team-owned planning, record extension dependencies, non-.NET bundle versions and direct-SDK migration status. The announcement provides no automated inventory or completion-check procedure, and this website does not inspect resources or save progress."
+        },
+        "deadline": {
+          "date": "2027-04-20",
+          "month": null
+        }
+      },
+      "summaryRevision": "15ab7c36d1cf00847c9d3a7241d2e52f7e6a13eba24dbc4e480c4f8c27dc2b26",
+      "processedVersion": "json-five-questions-v3",
+      "processedAt": "2026-12-18T13:27:06.460141Z"
+    },
+    "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai": {
+      "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai",
+      "fetchUrl": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai",
+      "resolvedUrl": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai",
+      "method": "http",
+      "representation": "text",
+      "httpSha256": "7d3642f350f36da51c1beb61d5bc4b26b665c31280c68ce536c2f27f1df6b113",
+      "contentSha256": "282c9473cf3e1599ab35c1659753ce2eb89cd947254f9f10fa4a1c8ac0ed89dc",
+      "etag": "\"HgKvbjxjrQy3PLxb19E/NtKvrd8=\"",
+      "lastModified": "Wed, 28 Oct 2026 06:07:38 GMT",
+      "title": "Azure OpenAI extension for Azure Functions | Microsoft Learn",
+      "references": [
+        "https://github.com/MicrosoftDocs/azure-docs/blob/main/articles/azure-functions/functions-bindings-openai.md",
+        "https://learn.microsoft.com/en-us/azure/ai-services/openai/overview",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-textcompletion-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-assistant-trigger",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-assistantcreate-output",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-assistantpost-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-assistantquery-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-embeddings-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-embeddingsstore-output",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-semanticsearch-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-dotnet-class-library",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI.AzureAISearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI.CosmosDBSearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI.CosmosDBNoSQLSearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI.Kusto",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI.AzureAISearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI.CosmosDBSearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI.CosmosDBNoSQLSearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI.Kusto",
+        "https://openai.com/",
+        "https://learn.microsoft.com/en-us/azure/key-vault/general/overview",
+        "https://learn.microsoft.com/en-us/azure/azure-app-configuration/quickstart-azure-functions-csharp",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/manage-connections?pivots=functions-auth-identity&tabs=bindings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/manage-connections?pivots=functions-auth-keyvault&tabs=bindings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/manage-connections",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/manage-connections?pivots=functions-auth-secret&tabs=bindings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference",
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/ai-machine-learning",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-how-to-use-azure-function-app-settings",
+        "https://github.com/Azure/azure-functions-openai-extension/tree/main/samples"
+      ],
+      "checkedAt": "2026-12-18T13:27:06.494228Z",
+      "fetchedAt": "2026-12-18T13:27:06.494228Z",
+      "status": "ready",
+      "error": null,
+      "summary": {
+        "summary": "The Azure OpenAI extension for Azure Functions retires on April 20, 2027 and is absent from preview extension bundles starting with 4.60.0. Migrate to direct SDKs. Older bundle pinning or continued .NET NuGet use is only an interim execution option, not extended support.",
+        "questions": {
+          "what": "The extension supplies bindings and triggers for text completion, assistant operations, embeddings, vector writes and semantic search. It retires on April 20, 2027. Preview extension bundle version 4.60.0 and later do not contain it.",
+          "actions": "Migrate to direct OpenAI, Microsoft Foundry or Azure AI Search SDK calls according to your scenario. Follow the selected SDK's authentication and connection guidance rather than reusing extension-binding settings unchanged. Existing non-.NET apps can temporarily set `Microsoft.Azure.Functions.ExtensionBundle.Preview` to version range `[4.*, 4.60.0)` in `host.json`; .NET apps can continue using their corresponding extension NuGet packages. Neither approach extends support.",
+          "impact": "Apps relying on the extension's triggers or bindings need migration work. The .NET package families include `Microsoft.Azure.Functions.Worker.Extensions.OpenAI` for isolated worker and `Microsoft.Azure.WebJobs.Extensions.OpenAI` for in-process, with additional vector-store packages where used. Non-.NET apps that take preview bundle 4.60.0 or later cannot obtain the extension from that bundle. Go is not supported by this extension. The documentation does not give feature-equivalence guarantees or a complete migration recipe.",
+          "deadline": "The Azure OpenAI extension for Azure Functions retires on April 20, 2027. Older preview bundle pinning and direct NuGet package use do not extend support beyond this date.",
+          "progress": "The documentation identifies concrete dependencies to review: OpenAI extension NuGet packages, preview-bundle configuration in `host.json`, and bindings for completion, assistants, embeddings and semantic search. These are inspection points, not a documented automated inventory or migration-completion test. Keep dependency-review and direct-SDK validation evidence in a team-owned plan. This website does not scan your apps or save progress."
+        },
+        "deadline": {
+          "date": "2027-04-20",
+          "month": null
+        }
+      },
+      "summaryRevision": "5c38c1a99d68871f9dbe250d4aeb045b075378f39f7714529878fd9ef64413bf",
+      "processedVersion": "json-five-questions-v3",
+      "processedAt": "2026-12-18T13:27:24.410218Z"
+    },
+    "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai?tabs=isolated-process%2Cai-connection-name&pivots=programming-language-java": {
+      "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai?tabs=isolated-process%2Cai-connection-name&pivots=programming-language-java",
+      "fetchUrl": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai?tabs=isolated-process%2Cai-connection-name&pivots=programming-language-java",
+      "resolvedUrl": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai?tabs=isolated-process%2Cai-connection-name&pivots=programming-language-java",
+      "method": "http",
+      "representation": "text",
+      "httpSha256": "7d3642f350f36da51c1beb61d5bc4b26b665c31280c68ce536c2f27f1df6b113",
+      "contentSha256": "282c9473cf3e1599ab35c1659753ce2eb89cd947254f9f10fa4a1c8ac0ed89dc",
+      "etag": "\"HgKvbjxjrQy3PLxb19E/NtKvrd8=\"",
+      "lastModified": "Wed, 28 Oct 2026 06:07:38 GMT",
+      "title": "Azure OpenAI extension for Azure Functions | Microsoft Learn",
+      "references": [
+        "https://github.com/MicrosoftDocs/azure-docs/blob/main/articles/azure-functions/functions-bindings-openai.md",
+        "https://learn.microsoft.com/en-us/azure/ai-services/openai/overview",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-textcompletion-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-assistant-trigger",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-assistantcreate-output",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-assistantpost-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-assistantquery-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-embeddings-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-embeddingsstore-output",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai-semanticsearch-input",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-dotnet-class-library",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI.AzureAISearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI.CosmosDBSearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI.CosmosDBNoSQLSearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.Functions.Worker.Extensions.OpenAI.Kusto",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI.AzureAISearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI.CosmosDBSearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI.CosmosDBNoSQLSearch",
+        "https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Extensions.OpenAI.Kusto",
+        "https://openai.com/",
+        "https://learn.microsoft.com/en-us/azure/key-vault/general/overview",
+        "https://learn.microsoft.com/en-us/azure/azure-app-configuration/quickstart-azure-functions-csharp",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/manage-connections?pivots=functions-auth-identity&tabs=bindings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/manage-connections?pivots=functions-auth-keyvault&tabs=bindings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/manage-connections",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/manage-connections?pivots=functions-auth-secret&tabs=bindings",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference",
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/ai-machine-learning",
+        "https://learn.microsoft.com/en-us/azure/azure-functions/functions-how-to-use-azure-function-app-settings",
+        "https://github.com/Azure/azure-functions-openai-extension/tree/main/samples"
+      ],
+      "checkedAt": "2026-12-18T13:27:06.494228Z",
+      "fetchedAt": "2026-12-18T13:27:06.494228Z",
+      "status": "ready",
+      "error": null,
+      "summary": {
+        "summary": "The Java-selected Azure Functions OpenAI extension reference confirms the April 20, 2027 retirement. Preview bundle 4.60.0 and later omit the extension. Older bundle pinning is an interim execution option, not extended support; migrate to direct SDKs.",
+        "questions": {
+          "what": "The Azure OpenAI extension for Azure Functions retires on April 20, 2027. Preview extension bundle version 4.60.0 and later do not contain the extension. The selected Java reference returns the same retirement warning and general extension guidance as the unqualified reference.",
+          "actions": "Migrate to direct OpenAI, Microsoft Foundry or Azure AI Search SDK calls based on your scenario and follow the chosen SDK's connection and authentication guidance. For an existing Java or other non-.NET app that must temporarily retain the extension, set `Microsoft.Azure.Functions.ExtensionBundle.Preview` to version range `[4.*, 4.60.0)` in `host.json`. This does not extend support. Existing .NET apps can continue using their corresponding extension NuGet packages, also without extended support.",
+          "impact": "Affected extension scenarios include completion, assistant operations, embeddings, vector writes and semantic search. Non-.NET apps cannot obtain the extension from preview bundle 4.60.0 or later. The source does not establish feature parity between bindings and replacement SDKs or provide a complete migration test suite.",
+          "deadline": "The extension retires on April 20, 2027. Neither older preview-bundle pinning nor continued .NET NuGet package use extends support beyond that date.",
+          "progress": "Inspect extension bindings, package references and `host.json` preview-bundle configuration to identify dependencies. These documented configuration points are not an automated inventory or proof of a completed migration. Keep direct-SDK replacement and validation evidence in your team's own plan; this website does not inspect resources or save progress."
+        },
+        "deadline": {
+          "date": "2027-04-20",
+          "month": null
+        }
+      },
+      "summaryRevision": "8c65b54d1faeaf16824020fc49c210c31a0f53b5c6a4a1fbd2ad2e5a429e74ad",
+      "processedVersion": "json-five-questions-v3",
+      "processedAt": "2026-12-18T13:27:42.436783Z"
+    }
+  }
+}
